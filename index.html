@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pancasila Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="#beranda" class="brand">
+      <span class="brand-logo">
+        <img src="assets/logo.png" alt="Logo Pancasila Explorer">
+      </span>
+      <span>Pancasila Explorer</span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Buka menu">☰</button>
+
+    <nav class="nav-menu">
+      <a href="#beranda" class="active">Beranda</a>
+      <a href="#eksplorasi">Eksplorasi Simbol</a>
+      <a href="#latihan">Latihan Soal</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+
+    <a href="#eksplorasi" class="nav-cta">Mulai Belajar</a>
+  </header>
+
+  <main>
+    <section id="beranda" class="hero section">
+      <div class="hero-bg-red"></div>
+      <div class="hero-content">
+        <div class="hero-text reveal">
+          <h1>Jelajahi Makna <span>Simbol Garuda Pancasila</span></h1>
+          <p class="hero-desc">
+            Belajar nilai-nilai Pancasila dengan cara interaktif, menyenangkan,
+            dan mudah dipahami melalui simbol-simbol pada perisai Garuda.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#eksplorasi" class="btn btn-primary">📖 Mulai Eksplorasi</a>
+            <a href="#latihan" class="btn btn-light">▶ Latihan Soal</a>
+          </div>
+
+          <div class="student-card">
+            <div class="student-avatar">👦🏻</div>
+            <div>
+              <strong>Untuk Pelajar Indonesia</strong>
+              <p>Belajar, mengerti, lalu mengamalkan.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="mini-stat">
+            <strong>5</strong>
+            <span>Simbol Utama</span>
+          </div>
+          <div class="garuda-preview" aria-label="Gambar Garuda Pancasila">
+              <img src="assets/garuda.png" alt="Garuda Pancasila" class="garuda-preview-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="eksplorasi" class="section explorer-section">
+      <div class="section-heading reveal">
+        <h2>Klik simbol untuk melihat maknanya</h2>
+        <p>Pilih salah satu simbol pada perisai Garuda. Panel penjelasan akan berubah secara otomatis.</p>
+      </div>
+
+      <div class="explorer-layout">
+        <div class="interactive-area reveal">
+          <div class="garuda-stage">
+            <div class="garuda-image-wrap">
+              <img src="assets/garuda.png" alt="Garuda Pancasila" class="garuda-png">
+
+              <button class="symbol-point point-bintang active" data-symbol="bintang" aria-label="Bintang"></button>
+              <button class="symbol-point point-rantai" data-symbol="rantai" aria-label="Rantai"></button>
+              <button class="symbol-point point-beringin" data-symbol="beringin" aria-label="Pohon Beringin"></button>
+              <button class="symbol-point point-banteng" data-symbol="banteng" aria-label="Kepala Banteng"></button>
+              <button class="symbol-point point-padi" data-symbol="padi" aria-label="Padi dan Kapas"></button>
+            </div>
+
+            <button class="hotspot h1 active" data-symbol="bintang"><b>1</b> Bintang</button>
+            <button class="hotspot h2" data-symbol="rantai"><b>2</b> Rantai</button>
+            <button class="hotspot h3" data-symbol="beringin"><b>3</b> Pohon Beringin</button>
+            <button class="hotspot h4" data-symbol="banteng"><b>4</b> Kepala Banteng</button>
+            <button class="hotspot h5" data-symbol="padi"><b>5</b> Padi & Kapas</button>
+
+            <div class="click-hint">👆 Klik pada simbol untuk mengetahui maknanya!</div>
+          </div>
+        </div>
+
+        <aside class="info-panel reveal" id="infoPanel">
+          <div class="panel-badge">⭐ Simbol Terpilih</div>
+          <div class="panel-top">
+            <div class="panel-icon" id="panelIcon">⭐</div>
+            <div>
+              <h3 id="panelTitle">Bintang</h3>
+              <h4 id="panelSila">Sila ke-1: Ketuhanan Yang Maha Esa</h4>
+            </div>
+          </div>
+          <div class="gold-line"></div>
+          <p id="panelDesc">
+            Bintang melambangkan cahaya Tuhan yang menjadi sumber segala kebenaran dan kebaikan.
+            Sila ini mengajarkan kita untuk percaya dan bertakwa kepada Tuhan Yang Maha Esa.
+          </p>
+
+          <div class="value-box">
+            <strong>💡 Nilai Utama</strong>
+            <p id="panelValue">Toleransi, saling menghormati, dan hidup rukun dalam perbedaan keyakinan.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="symbol-cards reveal" id="symbolCards"></div>
+    </section>
+
+    <section id="latihan" class="section quiz-section">
+      <div class="quiz-header reveal">
+        <div>
+          <p class="eyebrow">Latihan Soal</p>
+          <h2>Uji Pemahamanmu</h2>
+          <p>Jawab pertanyaan berikut untuk mengukur pemahaman tentang Pancasila.</p>
+        </div>
+
+        <div class="score-card">
+          <span>⭐</span>
+          <div>
+            <small>Skor</small>
+            <strong id="scoreText">0/100</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-box reveal">
+        <div class="quiz-progress">
+          <span id="questionCount">Soal 1 dari 5</span>
+          <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+
+        <h3 id="questionText">Pertanyaan akan tampil di sini</h3>
+        <div class="answers" id="answers"></div>
+
+        <div class="quiz-feedback" id="quizFeedback"></div>
+
+        <div class="quiz-actions">
+          <button class="btn btn-light" id="restartBtn">Ulangi</button>
+          <button class="btn btn-primary" id="nextBtn">Selanjutnya →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang" class="section about-section">
+      <div class="about-card reveal">
+        <div>
+          <p class="eyebrow">Tentang Project</p>
+          <h2>Pancasila Explorer</h2>
+          <p>
+            Website ini dirancang sebagai media pembelajaran interaktif bertema merah putih.
+            Pengguna dapat mempelajari makna simbol Pancasila, membaca nilai utama tiap sila,
+            dan mengerjakan latihan soal sederhana.
+          </p>
+        </div>
+
+        <div class="about-list">
+          <div>✅ Tampilan responsif</div>
+          <div>✅ Interaktif dengan JavaScript</div>
+          <div>✅ Cocok untuk tugas sekolah/kuliah</div>
+          <div>✅ Bisa dikembangkan dengan database</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>“Pancasila bukan hanya untuk dihafal, tetapi untuk diamalkan dalam kehidupan sehari-hari.”</p>
+    <span>© 2026 Pancasila Explorer</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
